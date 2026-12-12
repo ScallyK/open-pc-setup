@@ -1,0 +1,128 @@
+[
+    {
+        "folder": "Motherboards/Asrock/A520M-HDV",
+        "vendor": "ASROCK",
+        "name": "A520M-HDV",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Asus/ASUS PRIME B450M-A",
+        "vendor": "ASUS",
+        "name": "ASUS PRIME B450M-A",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Asus/ASUS ProArt X870E-CREATOR WIFI",
+        "vendor": "ASUS",
+        "name": "ASUS ProArt X870E-CREATOR WIFI",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Asus/ASUS ROG STRIX B650-A GAMING WIFI",
+        "vendor": "ASUS",
+        "name": "ASUS ROG STRIX B650-A GAMING WIFI",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Asus/ASUS TUF GAMING B550-PLUS WIFI II",
+        "vendor": "ASUS",
+        "name": "ASUS TUF GAMING B550-PLUS WIFI II",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Asus/ROG STRIX X870E-E GAMING WIFI",
+        "vendor": "ASUS",
+        "name": "ROG STRIX X870E-E GAMING WIFI",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Asus/ROG STRIX Z790-F GAMING WIFI",
+        "vendor": "ASUS",
+        "name": "ROG STRIX Z790-F GAMING WIFI",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Asus/ROG STRIX Z790-F GAMING WIFI II",
+        "vendor": "ASUS",
+        "name": "ROG STRIX Z790-F GAMING WIFI II",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Gigabyte/B650 Gaming X AX V2",
+        "vendor": "GIGABYTE",
+        "name": "B650 Gaming X AX V2",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Gigabyte/MAG X670E Tomahawk Wifi",
+        "vendor": "MSI",
+        "name": "MAG X670E Tomahawk Wifi",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Gigabyte/X870E AORUS ELITE WIFI 7",
+        "vendor": "GIGABYTE",
+        "name": "X870E AORUS ELITE WIFI 7",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/Gigabyte/X870E AORUS MASTER",
+        "vendor": "GIGABYTE",
+        "name": "X870E AORUS MASTER",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/MSI/MSI MAG X870E TOMAHAWK WIFI",
+        "vendor": "MSI",
+        "name": "MSI MAG X870E TOMAHAWK WIFI",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    },
+    {
+        "folder": "Motherboards/MSI/MSI PRO Z890-S WiFi",
+        "vendor": "MSI",
+        "name": "MSI PRO Z890-S WiFi",
+        "empty": false,
+        "infCount": 10,
+        "sizeMB": 100,
+        "extraItems": 0
+    }
+]

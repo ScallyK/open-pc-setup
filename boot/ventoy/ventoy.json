@@ -1,0 +1,84 @@
+{
+  "control": [
+
+    {
+      "VTOY_DEFAULT_SEARCH_ROOT": "/ISO"
+    },
+
+    {
+      "VTOY_FILT_DOT_UNDERSCORE_FILE": "1"
+    },
+
+    {
+      "VTOY_SECONDARY_BOOT_MENU": "0"
+    },
+
+    {
+      "VTOY_DEFAULT_MENU_MODE": "0"
+    },
+
+    {
+      "VTOY_TREE_VIEW_MENU_STYLE": "1"
+    },
+
+    {
+      "VTOY_MENU_TIMEOUT": "15"
+    },
+
+    {
+      "VTOY_DEFAULT_IMAGE": "F4>Search and boot Windows"
+    }
+
+  ],
+
+  "theme": {
+    "file": "/ventoy/theme/theme.txt",
+    "gfxmode": "1280x720",
+    "display_mode": "GUI"
+  },
+
+  "menu_alias": [
+
+    {
+      "image": "/ISO/1-Windows11.iso",
+      "alias": "Windows 11 Automated Setup"
+    },
+
+    {
+      "image": "/ISO/2-ubuntu-26.04.1-desktop-amd64.iso",
+      "alias": "Ubuntu 26.04 LTS"
+    },
+
+    {
+      "image": "/ISO/3-bazzite-stable-amd64.iso",
+      "alias": "Bazzite   -   AMD or Intel graphics"
+    },
+
+    {
+      "image": "/ISO/4-bazzite-nvidia-open-stable-amd64.iso",
+      "alias": "Bazzite   -   NVIDIA graphics (RTX / GTX 16)"
+    },
+
+    {
+      "image": "/ISO/5-steamos-repair.img",
+      "alias": "SteamOS   -   AMD graphics only (experimental)"
+    },
+
+    {
+      "image": "/ISO/6-memtest86plus.iso",
+      "alias": "Memtest86+   -   test RAM (no install)"
+    }
+
+  ],
+
+  "auto_install": [
+
+    {
+      "image": "/ISO/1-Windows11.iso",
+      "template": "/ventoy/autounattend.xml",
+      "autosel": 1
+    }
+
+  ]
+  
+}

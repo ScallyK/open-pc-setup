@@ -1,0 +1,505 @@
+[
+    {
+        "id": "firefox",
+        "name": "Firefox",
+        "installedName": "Firefox",
+        "group": "core",
+        "winget": "Mozilla.Firefox",
+        "args": "/S"
+    },
+    {
+        "id": "discord",
+        "name": "Discord",
+        "installedName": "Discord",
+        "group": "core",
+        "winget": "Discord.Discord",
+        "args": "-s"
+    },
+    {
+        "id": "spotify",
+        "name": "Spotify",
+        "installedName": "Spotify",
+        "group": "core",
+        "winget": "Spotify.Spotify",
+        "unelevated": true,
+        "closeWindow": "Spotify",
+        "args": "/silent"
+    },
+    {
+        "id": "malwarebytes",
+        "name": "Malwarebytes",
+        "installedName": "Malwarebytes",
+        "group": "core",
+        "winget": "Malwarebytes.Malwarebytes",
+        "args": "/VERYSILENT /NORESTART /NOICON"
+    },
+    {
+        "id": "java21",
+        "name": "Java 21 x64",
+        "group": "core",
+        "winget": "EclipseAdoptium.Temurin.21.JRE"
+    },
+    {
+        "id": "7zip",
+        "name": "7-Zip",
+        "installedName": "7-Zip",
+        "group": "core",
+        "winget": "7zip.7zip"
+    },
+    {
+        "id": "winrar",
+        "name": "WinRAR",
+        "installedName": "WinRAR",
+        "group": "core",
+        "winget": "RARLab.WinRAR"
+    },
+    {
+        "id": "dotnet8",
+        "name": ".NET 8 Desktop",
+        "group": "core",
+        "always": true,
+        "winget": "Microsoft.DotNet.DesktopRuntime.8"
+    },
+    {
+        "id": "dotnet9",
+        "name": ".NET 9 Desktop",
+        "group": "core",
+        "always": true,
+        "winget": "Microsoft.DotNet.DesktopRuntime.9"
+    },
+    {
+        "id": "dotnet10",
+        "name": ".NET 10 Desktop",
+        "group": "core",
+        "always": true,
+        "winget": "Microsoft.DotNet.DesktopRuntime.10"
+    },
+    {
+        "id": "vcredist64",
+        "name": "Visual C++ runtime x64",
+        "group": "core",
+        "always": true,
+        "winget": "Microsoft.VCRedist.2015+.x64",
+        "usb": "../Installers/VCRedist/vc_redist.x64.exe",
+        "args": "/install /quiet /norestart"
+    },
+    {
+        "id": "vcredist86",
+        "name": "Visual C++ runtime x86",
+        "group": "core",
+        "always": true,
+        "winget": "Microsoft.VCRedist.2015+.x86",
+        "usb": "../Installers/VCRedist/vc_redist.x86.exe",
+        "args": "/install /quiet /norestart"
+    },
+    {
+        "id": "directx",
+        "name": "DirectX runtime",
+        "group": "core",
+        "always": true,
+        "winget": "Microsoft.DirectX"
+    },
+    {
+        "id": "chrome",
+        "name": "Google Chrome",
+        "installedName": "Google Chrome",
+        "group": "core",
+        "always": true,
+        "winget": "Google.Chrome",
+        "usb": "../Installers/googlechromestandaloneenterprise64.msi",
+        "args": "/qn /norestart"
+    },
+    {
+        "id": "steam",
+        "name": "Steam",
+        "installedName": "^Steam$",
+        "group": "core",
+        "always": true,
+        "winget": "Valve.Steam",
+        "args": "/S"
+    },
+    {
+        "id": "battlenet",
+        "name": "Battle.net",
+        "installedName": "Battle\\.net",
+        "group": "gaming",
+        "winget": "Blizzard.BattleNet",
+        "wingetLocation": "C:\\Program Files (x86)\\Battle.net",
+        "args": "--lang=enUS --installpath=\"C:\\Program Files (x86)\\Battle.net\"",
+        "interactiveFallback": true
+    },
+    {
+        "id": "epic",
+        "name": "Epic Games",
+        "installedName": "Epic Games",
+        "group": "gaming",
+        "winget": "EpicGames.EpicGamesLauncher"
+    },
+    {
+        "id": "hwmonitor",
+        "name": "HWMonitor",
+        "installedName": "HWMonitor",
+        "group": "utility",
+        "winget": "CPUID.HWMonitor",
+        "args": "/VERYSILENT /NORESTART"
+    },
+    {
+        "id": "cpuz",
+        "name": "CPU-Z",
+        "installedName": "CPU-Z",
+        "group": "utility",
+        "winget": "CPUID.CPU-Z",
+        "args": "/VERYSILENT /NORESTART"
+    },
+    {
+        "id": "afterburner",
+        "name": "MSI Afterburner",
+        "installedName": "MSI Afterburner",
+        "group": "utility",
+        "winget": "Guru3D.Afterburner",
+        "interactiveFallback": true
+    },
+    {
+        "id": "rtss",
+        "name": "RivaTuner Statistics Server",
+        "installedName": "RivaTuner",
+        "group": "utility",
+        "winget": "Guru3D.RTSS"
+    },
+    {
+        "id": "3dmark",
+        "name": "3DMark",
+        "installedName": "3DMark",
+        "group": "utility",
+        "url": "https://benchmarks.ul.com/3dmark",
+        "args": "/quiet /norestart",
+        "usb": "Apps/3dmark/3dmark-setup.exe"
+    },
+    {
+        "id": "valorant",
+        "name": "Valorant (Riot)",
+        "group": "gaming",
+        "default": false,
+        "interactive": true,
+        "url": "https://playvalorant.com/download/",
+        "keep": "Riot",
+        "startOnly": true,
+        "args": "--skip-to-install --disable-auto-launch"
+    },
+    {
+        "id": "ea",
+        "name": "EA app",
+        "installedName": "^EA( app)?$",
+        "group": "gaming",
+        "default": false,
+        "winget": "ElectronicArts.EADesktop",
+        "keep": "EADesktop|Electronic Arts",
+        "closeWindow": "EADesktop"
+    },
+    {
+        "id": "ubisoft",
+        "name": "Ubisoft Connect",
+        "installedName": "Ubisoft Connect",
+        "group": "gaming",
+        "default": false,
+        "winget": "Ubisoft.Connect"
+    },
+    {
+        "id": "gog",
+        "name": "GOG Galaxy",
+        "installedName": "GOG Galaxy",
+        "group": "gaming",
+        "default": false,
+        "winget": "GOG.Galaxy"
+    },
+    {
+        "id": "xbox",
+        "name": "Xbox app",
+        "installedName": "^Xbox$",
+        "group": "gaming",
+        "default": false,
+        "winget": "9MV0B5HZVK9Z",
+        "wingetSource": "msstore"
+    },
+    {
+        "id": "libreoffice",
+        "name": "LibreOffice",
+        "installedName": "LibreOffice",
+        "group": "utility",
+        "default": false,
+        "winget": "TheDocumentFoundation.LibreOffice"
+    },
+    {
+        "id": "opera",
+        "name": "Opera",
+        "installedName": "^Opera",
+        "group": "utility",
+        "default": false,
+        "winget": "Opera.Opera",
+        "interactiveFallback": true,
+        "closeWindow": "opera",
+        "args": "--silent"
+    },
+    {
+        "id": "vlc",
+        "name": "VLC",
+        "installedName": "VLC",
+        "group": "utility",
+        "default": false,
+        "winget": "VideoLAN.VLC"
+    },
+    {
+        "id": "obs",
+        "name": "OBS Studio",
+        "installedName": "OBS Studio",
+        "group": "utility",
+        "default": false,
+        "winget": "OBSProject.OBSStudio"
+    },
+    {
+        "id": "streamlabs",
+        "name": "Streamlabs Desktop",
+        "installedName": "Streamlabs",
+        "group": "utility",
+        "default": false,
+        "winget": "Streamlabs.Streamlabs"
+    },
+    {
+        "id": "medal",
+        "name": "Medal (clips)",
+        "installedName": "^Medal",
+        "group": "utility",
+        "default": false,
+        "interactive": true,
+        "url": "https://medal.tv"
+    },
+    {
+        "id": "powertoys",
+        "name": "PowerToys",
+        "installedName": "PowerToys",
+        "group": "utility",
+        "default": false,
+        "winget": "Microsoft.PowerToys",
+        "closeWindow": "PowerToys.Settings"
+    },
+    {
+        "id": "fancontrol",
+        "name": "Fan Control",
+        "installedName": "Fan ?Control",
+        "group": "utility",
+        "default": false,
+        "winget": "Rem0o.FanControl",
+        "keep": "FanControl"
+    },
+    {
+        "id": "xtu",
+        "name": "Intel Extreme Tuning Utility",
+        "installedName": "Extreme Tuning Utility",
+        "group": "intel",
+        "winget": "Intel.IntelExtremeTuningUtility",
+        "interactiveFallback": true
+    },
+    {
+        "id": "ryzenmaster",
+        "name": "AMD Ryzen Master",
+        "installedName": "Ryzen ?Master",
+        "group": "amd",
+        "interactiveFallback": true,
+        "url": "https://www.amd.com/en/products/software/ryzen-master.html",
+        "args": "/S /v/qn"
+    },
+    {
+        "id": "magician",
+        "name": "Samsung Magician",
+        "installedName": "Samsung Magician",
+        "group": "samsung",
+        "url": "https://semiconductor.samsung.com/consumer-storage/support/tools/"
+    },
+    {
+        "id": "armoury",
+        "name": "Armoury Crate",
+        "installedName": "Armoury Crate",
+        "group": "rgb",
+        "interactive": true,
+        "keep": "Armoury|ASUS|Aura",
+        "winget": "Asus.ArmouryCrate"
+    },
+    {
+        "id": "msicenter",
+        "name": "MSI Center",
+        "installedName": "MSI Center",
+        "winget": "MSI.MSICenter",
+        "group": "rgb",
+        "boardFile": "MSI-Center",
+        "interactive": true,
+        "keep": "MSI ?Center|MSI\\.|Mystic",
+        "url": "https://www.msi.com/Landing/MSI-Center"
+    },
+    {
+        "id": "gcc",
+        "name": "GIGABYTE Control Center",
+        "installedName": "GIGABYTE Control Center",
+        "group": "rgb",
+        "boardFile": "GCC|GIGABYTE Control Center",
+        "interactive": true,
+        "keep": "GIGABYTE|GCC",
+        "url": "https://www.gigabyte.com/Support"
+    },
+    {
+        "id": "icue",
+        "name": "iCUE",
+        "installedName": "iCUE",
+        "group": "rgb",
+        "winget": "Corsair.iCUE.5",
+        "interactive": true,
+        "keep": "iCUE|Corsair"
+    },
+    {
+        "id": "cam",
+        "name": "NZXT CAM",
+        "installedName": "NZXT CAM",
+        "group": "rgb",
+        "winget": "NZXT.CAM",
+        "interactive": true,
+        "keep": "NZXT|CAM"
+    },
+    {
+        "id": "lconnect",
+        "name": "L-Connect 3",
+        "installedName": "L-Connect",
+        "group": "rgb",
+        "winget": "LianLi.LConnect3",
+        "keep": "L-Connect|LConnect",
+        "args": "/S"
+    },
+    {
+        "id": "hyte",
+        "name": "HYTE Nexus",
+        "installedName": "HYTE Nexus",
+        "group": "rgb",
+        "keep": "HYTE|Nexus",
+        "url": "https://hyte.com/nexus",
+        "args": "/S"
+    },
+    {
+        "id": "deepcool",
+        "name": "DeepCool Digital",
+        "installedName": "DeepCool",
+        "group": "rgb",
+        "keep": "Deepcool",
+        "url": "https://www.deepcool.com/downloadpage/",
+        "args": "/S"
+    },
+    {
+        "id": "kanali",
+        "name": "TRYX KANALI",
+        "installedName": "KANALI",
+        "group": "rgb",
+        "keep": "KANALI|TRYX",
+        "url": "https://www.tryx.com/en/support/downloads",
+        "interactive": true
+    },
+    {
+        "id": "gskill",
+        "name": "G.SKILL Trident Z Lighting",
+        "installedName": "Trident Z",
+        "group": "rgb",
+        "keep": "Trident|G\\.?SKILL",
+        "url": "https://www.gskill.com/download",
+        "args": "/VERYSILENT /NORESTART"
+    },
+    {
+        "id": "signalrgb",
+        "name": "SignalRGB",
+        "installedName": "SignalRGB",
+        "group": "rgb",
+        "winget": "WhirlwindFX.SignalRgb",
+        "keep": "Signal",
+        "args": "--silent"
+    },
+    {
+        "id": "openrgb",
+        "name": "OpenRGB",
+        "installedName": "OpenRGB",
+        "group": "rgb",
+        "keep": "OpenRGB",
+        "winget": "OpenRGB.OpenRGB"
+    },
+    {
+        "id": "ghub",
+        "name": "Logitech G HUB",
+        "installedName": "Logitech G ?HUB",
+        "group": "rgb",
+        "winget": "Logitech.GHUB",
+        "keep": "LGHUB|Logitech",
+        "closeWindow": "lghub"
+    },
+    {
+        "id": "synapse",
+        "name": "Razer Synapse",
+        "installedName": "Razer Synapse",
+        "group": "rgb",
+        "url": "https://www.razer.com/synapse-4",
+        "interactive": true,
+        "keep": "Razer"
+    },
+    {
+        "id": "steelseries",
+        "name": "SteelSeries GG",
+        "installedName": "SteelSeries GG",
+        "group": "rgb",
+        "winget": "SteelSeries.GG",
+        "keep": "SteelSeries"
+    },
+    {
+        "id": "polychrome",
+        "name": "ASRock Polychrome RGB",
+        "installedName": "Polychrome",
+        "group": "rgb",
+        "url": "https://www.asrock.com/microsite/PolychromeRGB/",
+        "keep": "Polychrome|ASRock"
+    },
+    {
+        "id": "ttrgb",
+        "name": "Thermaltake TT RGB Plus",
+        "installedName": "TT RGB ?Plus",
+        "group": "rgb",
+        "url": "https://ttrgbplus.thermaltake.com/",
+        "keep": "TT RGB|Thermaltake"
+    },
+    {
+        "id": "masterplus",
+        "name": "Cooler Master MasterPlus+",
+        "installedName": "MasterPlus",
+        "group": "rgb",
+        "url": "https://masterplus.coolermaster.com/",
+        "keep": "MasterPlus|Cooler ?Master"
+    },
+    {
+        "id": "ngenuity",
+        "name": "HyperX NGENUITY",
+        "installedName": "NGENUITY",
+        "group": "rgb",
+        "winget": "9P1TBXR6QDCX",
+        "wingetSource": "msstore",
+        "url": "https://hyperx.com/pages/ngenuity",
+        "keep": "NGENUITY|HyperX"
+    },
+    {
+        "id": "streamdeck",
+        "name": "Elgato Stream Deck",
+        "installedName": "Stream Deck",
+        "group": "rgb",
+        "winget": "Elgato.StreamDeck",
+        "keep": "Stream ?Deck|Elgato"
+    },
+    {
+        "id": "camerahub",
+        "name": "Elgato Camera Hub",
+        "installedName": "Camera Hub",
+        "group": "rgb",
+        "winget": "Elgato.CameraHub",
+        "keep": "Camera ?Hub|Elgato",
+        "closeWindow": "Camera Hub"
+    }
+]

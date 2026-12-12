@@ -1,0 +1,37 @@
+[
+  [
+    "SOFTWARE\\Policies\\Microsoft\\Dsh",
+    "AllowNewsAndInterests",
+    0
+  ],
+  [
+    "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+    "DisableWindowsConsumerFeatures",
+    1
+  ],
+  [
+    "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+    "HideRecentlyAddedApps",
+    1
+  ],
+  [
+    "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+    "TurnOffWindowsCopilot",
+    1
+  ],
+  [
+    "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "AllowTelemetry",
+    1
+  ],
+  [
+    "SOFTWARE\\Policies\\Microsoft\\EdgeUpdate",
+    "CreateDesktopShortcutDefault",
+    0
+  ],
+  [
+    "SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+    "DisableFileSyncNGSC",
+    1
+  ]
+]

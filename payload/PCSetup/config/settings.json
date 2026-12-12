@@ -1,0 +1,41 @@
+{
+  "_readme": "Behaviour settings. Branding (company, support details, colours) is in branding.json. The Shop settings window saves changes to shop.json instead of this file. See docs/CONFIGURATION.md.",
+  "gpu": {
+    "nvidiaDriverGlob": "Installers/NVIDIA/*.exe",
+    "nvidiaLegacyDriverGlob": "Installers/NVIDIA-Legacy/*.exe",
+    "nvidiaApp": "Installers/NVIDIA-App/*.exe",
+    "amd": "Installers/AMD/*.exe",
+    "intel": "Installers/Intel/*.exe"
+  },
+  "installerTimeoutMinutes": 30,
+  "updatePasses": 6,
+  "updatePassTimeoutMinutes": 90,
+  "stress": {
+    "minutes": 10,
+    "clockDropFail": 0.15,
+    "tempWarnC": 90,
+    "cpuTempWarnC": 95,
+    "gpuMinutes": 5,
+    "gpuTempWarnC": 85,
+    "gpuHotspotWarnC": 100,
+    "nvmeReadWarnMBps": 1500
+  },
+  "drive": {
+    "maxWearPct": 5,
+    "maxPowerOnHours": 200
+  },
+  "blockWindowsUpdateDrivers": true,
+  "restorePoint": true,
+  "welcomeOnDesktop": true,
+  "threeDMarkKeyFile": "",
+  "libraryFolder": "Library",
+  "saveWingetDownloads": true,
+  "checklist": {
+    "malwarebytes": true,
+    "defenderScan": true,
+    "threeDMark": true,
+    "samsungOverProvisioning": true,
+    "zenTimings": true,
+    "chromeDefault": true
+  }
+}

@@ -1,0 +1,43 @@
+# Boot menu theme for Ventoy (GRUB). Regenerate background.png with build/make-theme.py. Images are 1280x720 to match gfxmode in ventoy.json.
+
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#0E1016"
+message-color: "#E7EAF1"
+
++ boot_menu {
+    left = 25%
+    top = 47%
+    width = 50%
+    height = 40%
+    item_color = "#C3C8D6"
+    selected_item_color = "#FFFFFF"
+    item_height = 36
+    item_padding = 14
+    item_spacing = 8
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = false
+}
+
++ label {
+    top = 90%
+    left = 0
+    width = 100%
+    align = "center"
+    color = "#98A0B3"
+    text = "Arrow keys and Enter to choose.  F6: boot the Windows installed on this PC.  Only Windows 11 runs the automated setup."
+}
+
+# Countdown (GRUB replaces %d). When it ends, Ventoy boots the Windows already installed on this PC (VTOY_DEFAULT_IMAGE in ventoy.json), so restarts during a Windows install don't start the installer again.
++ label {
+    id = "__timeout__"
+    top = 85%
+    left = 0
+    width = 100%
+    align = "center"
+    color = "#ECE9FF"
+    text = "Starting the Windows installed on this PC in %d s.  Press any key to stay in this menu."
+}

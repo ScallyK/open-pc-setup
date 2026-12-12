@@ -1,0 +1,28 @@
+{
+  "packages": [
+    "Clipchamp.Clipchamp",
+    "Microsoft.549981C3F5F10",
+    "MicrosoftCorporationII.MicrosoftFamily",
+    "Microsoft.WindowsFeedbackHub",
+    "Microsoft.WindowsMaps",
+    "Microsoft.BingNews",
+    "Microsoft.Todos",
+    "Microsoft.ZuneVideo",
+    "Microsoft.MicrosoftOfficeHub",
+    "Microsoft.People",
+    "Microsoft.PowerAutomateDesktop",
+    "MicrosoftCorporationII.QuickAssist",
+    "Microsoft.MicrosoftSolitaireCollection",
+    "Microsoft.Copilot",
+    "Microsoft.Windows.Ai.Copilot.Provider",
+    "Microsoft.OutlookForWindows",
+    "microsoft.windowscommunicationsapps"
+  ],
+  "capabilities": [
+    "App.Support.QuickAssist"
+  ],
+  "orchestratorKeys": [
+    "OutlookUpdate",
+    "DevHomeUpdate"
+  ]
+}

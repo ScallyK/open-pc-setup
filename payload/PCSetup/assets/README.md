@@ -1,0 +1,2 @@
+The Shop settings window keeps the logo you pick with your shop settings, so you don't need this folder. To set a logo by hand instead, put it here (PNG or JPG) and name it in `config/branding.json` ("logo": "logo.png").
+Logos are ignored by git so your branding doesn't end up in the public project; see docs/BRANDING.md.

@@ -1,0 +1,108 @@
+{
+  "usb": [
+    {
+      "vid": "1B1C",
+      "app": "icue",
+      "why": "Corsair USB device found"
+    },
+    {
+      "vid": "1E71",
+      "app": "cam",
+      "why": "NZXT USB device found"
+    },
+    {
+      "vid": "0CF2",
+      "app": "lconnect",
+      "why": "Lian Li USB device found"
+    },
+    {
+      "vid": "3633",
+      "app": "deepcool",
+      "why": "DeepCool USB device found"
+    },
+    {
+      "vid": "3402",
+      "app": "hyte",
+      "why": "HYTE USB device found"
+    },
+    {
+      "vid": "046D",
+      "app": "ghub",
+      "why": "Logitech USB device found"
+    },
+    {
+      "vid": "1532",
+      "app": "synapse",
+      "why": "Razer USB device found"
+    },
+    {
+      "vid": "1038",
+      "app": "steelseries",
+      "why": "SteelSeries USB device found"
+    },
+    {
+      "vid": "264A",
+      "app": "ttrgb",
+      "why": "Thermaltake USB device found"
+    },
+    {
+      "vid": "2516",
+      "app": "masterplus",
+      "why": "Cooler Master USB device found"
+    },
+    {
+      "vid": "0951",
+      "app": "ngenuity",
+      "why": "HyperX USB device found"
+    },
+    {
+      "vid": "03F0",
+      "app": "ngenuity",
+      "why": "HP/HyperX USB device found"
+    },
+    {
+      "vid": "0FD9",
+      "app": "streamdeck",
+      "why": "Elgato USB device found"
+    },
+    {
+      "vid": "0FD9",
+      "app": "camerahub",
+      "why": "Elgato USB device found"
+    }
+  ],
+  "board": [
+    {
+      "vendor": "ASUS",
+      "app": "armoury",
+      "why": "ASUS motherboard"
+    },
+    {
+      "vendor": "MSI",
+      "app": "msicenter",
+      "why": "MSI motherboard"
+    },
+    {
+      "vendor": "GIGABYTE",
+      "app": "gcc",
+      "why": "Gigabyte motherboard"
+    },
+    {
+      "vendor": "ASROCK",
+      "app": "polychrome",
+      "why": "ASRock motherboard"
+    }
+  ],
+  "ram": [
+    {
+      "regex": "^F[3-6]-",
+      "app": "gskill",
+      "why": "G.Skill RAM"
+    },
+    {
+      "regex": "^CM[HTWGN]",
+      "app": "icue",
+      "why": "Corsair RGB RAM"
+    }
+  ]
+}

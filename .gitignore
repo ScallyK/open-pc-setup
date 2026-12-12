@@ -1,0 +1,30 @@
+# Your settings and secrets
+build/config.env
+payload/PCSetup/config/wifi.json
+payload/PCSetup/version.txt
+
+# Your branding assets stay yours. Commit them only in your own private fork.
+payload/PCSetup/assets/*
+!payload/PCSetup/assets/qrcode.js
+!payload/PCSetup/assets/README.md
+
+# Downloads, installers, ISOs and customer data never go in git.
+*.iso
+*.img
+*.exe
+*.msi
+*.zip
+Reports/
+logs/
+
+# OS clutter
+.DS_Store
+._*
+*.part
+__pycache__/
+
+# Your own shop settings, logo and boot art, saved by the Shop settings window.
+build/shop/
+
+# The project website lives outside the public repository.
+website/

@@ -1,0 +1,32 @@
+{
+  "_readme": "Your shop's identity. Every field is optional; empty fields are left out. The Shop settings window saves changes to shop.json instead of this file. See docs/BRANDING.md.",
+  "company": "",
+  "tagline": "",
+  "productName": "PC Setup",
+  "model": "Custom PC",
+  "logo": "",
+  "support": {
+    "phone": "",
+    "email": "",
+    "hours": "",
+    "url": ""
+  },
+  "sheetFileName": "Welcome to your new PC.pdf",
+  "restorePointName": "Factory setup",
+  "bootMenuName": "Windows 11 Automated Setup",
+  "colors": {
+    "background": "#0E1016",
+    "panel": "#12151D",
+    "surface": "#161A23",
+    "border": "#262C3A",
+    "field": "#1C2130",
+    "fieldBorder": "#323A4E",
+    "text": "#E7EAF1",
+    "textSecondary": "#C3C8D6",
+    "muted": "#98A0B3",
+    "accent1": "#3B82F6",
+    "accent2": "#6366F1",
+    "accent3": "#8B5CF6",
+    "sheetAccent": "#4F46E5"
+  }
+}

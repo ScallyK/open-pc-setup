@@ -1,0 +1,42 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        shell: pwsh
+        run: ./tests/run-tests.ps1
+      - name: Scripts are ASCII (Windows PowerShell 5.1)
+        run: "! grep -rnP '[^\\x00-\\x7F]' payload build --include='*.ps1'"
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $analyzerErrors = @(Invoke-ScriptAnalyzer -Path payload -Recurse -Severity Error) + @(Invoke-ScriptAnalyzer -Path build -Recurse -Severity Error)
+          $analyzerErrors | Format-Table -AutoSize
+
+          # Any error-level finding fails the check.
+          if ($analyzerErrors) {
+              exit 1
+          }
+      - name: ShellCheck
+        run: shellcheck -x build/make-usb.sh
+      - name: JSON configs parse
+        run: |
+          for json_file in payload/PCSetup/config/*.json boot/ventoy/ventoy.json; do
+              python3 -m json.tool "$json_file" > /dev/null || exit 1
+          done
+
+  # Setup and the Windows drive builder run on Windows PowerShell 5.1, which only Windows has.
+  # run-tests.ps1 runs make-usb-tests.ps1 too.
+  windows-powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: All tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: ./tests/run-tests.ps1
