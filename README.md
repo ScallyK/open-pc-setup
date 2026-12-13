@@ -1,16 +1,37 @@
+<div align="center">
+
+<a href="https://openpcsetup.com"><img src="https://openpcsetup.com/assets/hero-icon.png" alt="Open PC Setup" width="180"></a>
+
 # Open PC Setup
 
-Automated PC OS installer and Windows 11 Setup for PC builders. Boot a new PC from the drive and it installs Windows, drivers and selected software. Also stress-tests the hardware, checks for common build mistakes, and hands over a one-page build sheet. Installer and generated artifacts can be customized with logos, colors, and branding for PC building or IT shops.
+**Automated Windows 11 setup for PC builders.**
+
+Boot a new PC from the drive and it installs Windows, drivers and selected software. It also stress-tests the hardware, checks for common build mistakes and hands over a one-page build sheet.
+
+[![Website](https://img.shields.io/badge/website-openpcsetup.com-3b82f6?style=for-the-badge)](https://openpcsetup.com)
+[![Release](https://img.shields.io/github/v/release/ScallyK/open-pc-setup?style=for-the-badge&color=8b5cf6)](https://github.com/ScallyK/open-pc-setup/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ScallyK/open-pc-setup/tests.yml?branch=master&style=for-the-badge&label=tests)](https://github.com/ScallyK/open-pc-setup/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/ScallyK/open-pc-setup?style=for-the-badge&color=6366f1)](LICENSE)
+
+![Windows 11](https://img.shields.io/badge/Windows%2011-x64%20UEFI%20%2B%20TPM%202.0-0078D4?style=flat-square)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE?style=flat-square)
+![Builds on](https://img.shields.io/badge/builds%20on-macOS%20%7C%20Linux%20%7C%20Windows-555?style=flat-square)
+
+**[Website](https://openpcsetup.com)** · **[Getting started](docs/GETTING-STARTED.md)** · **[What setup does](docs/SETUP-STEPS.md)** · **[Sample build sheet](https://openpcsetup.com/samples/build-sheet.html)** · **[Download](https://github.com/ScallyK/open-pc-setup/releases/latest)**
+
+</div>
+
+<br>
 
 ## What it does
 
-- **Boot menu (Ventoy):** Windows 11 with automated setup, plus optional Ubuntu, Bazzite, SteamOS and Memtest86+. After a 15-second countdown it boots the Windows install already installed on the PC, so restarts during setup don't land back in the installer.
+- **Boot menu (Ventoy):** Windows 11 with automated setup, plus optional Ubuntu, Bazzite, SteamOS and Memtest86+. After a 15-second countdown it boots the Windows already installed on the PC, so restarts during setup don't land back in the installer.
 
 - **Debloated Windows setup:** a local account, no bloat apps, dark theme, sensible privacy and power settings, every Windows update, and restarts  automatically until done.
 
-- **GUI Setup window:** one screen at the start for the PC owner's name, software choices, RGB suggestions and Windows key (Optional). After that it runs unattended.
+- **GUI setup window:** one screen at the start for the PC owner's name, software choices, RGB suggestions and Windows key (Optional). After that it runs unattended.
 
-- **Driver Install:** your offline motherboard drivers, a universal pack of network and platform drivers for boards without a folder, chipset and GPU drivers, then Windows Update.
+- **Driver install:** your offline motherboard drivers, a universal pack of network and platform drivers for boards without a folder, chipset and GPU drivers, then Windows Update.
 
 - **Software:** about 50 apps, all switchable, including launchers, RGB suites detected from the hardware, and tuning tools. Each installs from its own folder on the drive when there's a copy there, otherwise from winget, and winget downloads are saved to the drive for the next build. To offer another app, copy its installer into the drive's `Library/Apps/Extra` folder.
 
@@ -40,11 +61,12 @@ Automated PC OS installer and Windows 11 Setup for PC builders. Boot a new PC fr
    ```
 5. Boot the new PC from the drive and pick **Windows 11 - automated setup**.
 
-Full walkthrough is at: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
+> [!TIP]
+> The full walkthrough is in [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md), and on the website at [openpcsetup.com](https://openpcsetup.com/docs/getting-started.html).
 
 ## Documentation
 
-|                                            |                                                         |
+| Guide | What's in it |
 | ------------------------------------------ | ------------------------------------------------------- |
 | [Getting started](docs/GETTING-STARTED.md) | Preparing the drive, first build, Secure Boot           |
 | [What setup does](docs/SETUP-STEPS.md)     | All 17 steps, what each one does and why                |
@@ -54,6 +76,8 @@ Full walkthrough is at: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 | [Test tools](docs/TOOLS.md)                | What is downloaded, from where, and each tool's licence |
 | [Security and privacy](SECURITY.md)        | What is stored where, and reporting vulnerabilities     |
 
+The same guides are on the website at [openpcsetup.com](https://openpcsetup.com).
+
 ## Requirements
 
 - **To build the drive:** macOS or Linux with `bash`, `curl`, `rsync`, `unzip` and `python3`, or Windows 10 or 11 with nothing extra. Ventoy's installer doesn't run on a Mac, so you'll need a PC for that step ([instructions](docs/GETTING-STARTED.md#on-a-mac)). `build/make-usb.ps1` uses the PowerShell and `curl.exe` that come with Windows. On Windows, Python 3 is needed only for the `universal` command and the SteamOS image. Pillow is needed only to redraw the boot menu art.
@@ -62,7 +86,10 @@ Full walkthrough is at: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 ## Third-party software
 
-This repository contains only its own code, plus one small MIT-licensed library ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). The build script downloads everything else from each publisher at build time, at pinned versions with checksums. Some of those tools limit commercial use. y-cruncher in particular is free for non-commercial use only, so it's off unless you opt in. Read [docs/TOOLS.md](docs/TOOLS.md) before using this in a business.
+This repository contains only its own code, plus one small MIT-licensed library ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). The build script downloads everything else from each publisher at build time, at pinned versions with checksums.
+
+> [!IMPORTANT]
+> Some of those tools limit commercial use. y-cruncher in particular is free for non-commercial use only, so it's off unless you opt in. Read [docs/TOOLS.md](docs/TOOLS.md) before using this in a business.
 
 ## Contributing
 
@@ -74,4 +101,5 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Open PC Setup is an independent project. It is not affiliated with or endorsed by Microsoft, Ventoy, NVIDIA, AMD, Intel or any other company named here. Windows is a trademark of Microsoft Corporation, and all other product names are trademarks of their owners, used only to describe compatibility.
 
-The software is provided "as is", without warranty of any kind (see the licence). Stress tests run hardware at full load, so watch the first runs on new hardware.
+> [!WARNING]
+> The software is provided "as is", without warranty of any kind (see the licence). Stress tests run hardware at full load, so watch the first runs on new hardware.
