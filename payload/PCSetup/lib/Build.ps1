@@ -421,8 +421,9 @@ function Get-StabilityEvents {
 # Best-effort read of the newest 3DMark result (a zip of XML files) for a score and stress-test stability.
 function Get-3DMarkResult {
 
-    $docs = [Environment]::GetFolderPath('MyDocuments')
-    $resultFile = Get-ChildItem -LiteralPath (Join-Path $docs '3DMark') -Recurse -Filter '*.3dmark-result' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending
+    param([string]$Folder = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) '3DMark'))
+
+    $resultFile = Get-ChildItem -LiteralPath $Folder -Recurse -Filter '*.3dmark-result' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending
     
     if (-not $resultFile) { 
         return $null 
@@ -450,6 +451,9 @@ function Get-3DMarkResult {
                     $sr = New-Object System.IO.StreamReader($zipEntry.Open())
                     $resultXml = $sr.ReadToEnd()
                     $sr.Close()
+
+                    # Arielle.xml stores each value as <result><name>X</name>...<value>N</value>; rewrite it to <X>N so the tag patterns below match it too.
+                    $resultXml = [regex]::Replace($resultXml, '(?is)<name>\s*(\w+)\s*</name>(?:(?!</?name>|</result>).)*?<value>', '<$1>')
 
                     if (-not $out.score) {
                         $scoreMatch = [regex]::Match($resultXml, '(?i)<(\w*SteelNomad\w*Graphics\w*Score|\w*SteelNomad\w*Score|\w*Graphics\w*Score)>\s*([\d.]+)\s*<')

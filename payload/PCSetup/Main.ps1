@@ -211,6 +211,10 @@ function Step-Collect {
     $rules = Read-Config 'rgb-detect.json'
     $rgb = Get-RgbSuggestions $hw.usbIds $vendorKey $hw.ramParts $rules
     $why = Get-RgbReasons $hw.usbIds $vendorKey $hw.ramParts $rules
+
+    foreach ($rgbApp in $why.Keys) {
+        Write-Log "RGB suggested: $rgbApp ($($why[$rgbApp]))"
+    }
     $platform = Get-PlatformWarnings $hw
 
     $wifiFile = Join-Path $usb 'PCSetup\config\wifi.json'
