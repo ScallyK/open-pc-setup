@@ -19,8 +19,8 @@ Most shops only need the Shop settings window ([BRANDING.md](BRANDING.md)). It c
 | Setting | Default | Meaning |
 |---|---|---|
 | `stress.minutes` | 10 | CPU and RAM test length (the setup window offers 10, 20 or 30). y-cruncher's 8 tests share it. A tool still running 2 minutes past its time is stopped |
-| `stress.clockDropFail` | 0.15 | Fail when CPU clocks fall this much from the start of the test to the end (throttling) |
-| `stress.cpuTempWarnC`, `gpuTempWarnC`, `gpuHotspotWarnC` | 95, 85, 100 | Temperature warnings |
+| `stress.clockDropFail` | 0.15 | Fail when CPU clocks fall this much from the start of the test to the end (throttling) while the CPU stays below `cpuTempWarnC`. A drop at the temperature limit is only a warning: y-cruncher's BKT and BBP tests are the worst-case load, and a CPU running at 95 C and up under them does not hold back the build sheet |
+| `stress.cpuTempWarnC`, `gpuTempWarnC`, `gpuHotspotWarnC` | 95, 85, 100 | Temperature warnings. They never fail a test on their own |
 | `stress.gpuMinutes` | 5 | GPU test length |
 | `stress.nvmeReadWarnMBps` | 1500 | Warn when an NVMe system drive reads slower than this |
 | `drive.maxWearPct`, `drive.maxPowerOnHours` | 5, 200 | A new drive over these limits is flagged as used or refurbished |

@@ -48,7 +48,8 @@ function Get-Median {
 }
 
 # Pass/fail from what was measured. Perf is '% Processor Performance' sampled every 10 s.
-# Fails on: y-cruncher reporting an error, hardware (WHEA) errors, or clocks dropping by more than ClockDropFail.
+# Fails on: y-cruncher reporting an error, hardware (WHEA) errors, or clocks dropping by more than ClockDropFail while the CPU is below its
+# temperature limit. Heat alone (95 C and up, with the clocks it costs) is only a warning, so it does not hold back the build sheet.
 function Test-StressResult {
 
     param([double[]]$Perf, [double[]]$Temps, [string]$LogText, [int]$WheaCount, [double]$ClockDropFail = 0.15, [double]$TempWarnC = 90, [int]$ExitCode = 0, [bool]$TimedOut = $false,
@@ -88,8 +89,31 @@ function Test-StressResult {
         [void]$lines.Add("FAIL $WheaCount hardware error(s) logged by Windows (WHEA) during the test")
     }
     
+    # Real CPU temperature (LibreHardwareMonitor) when available; the ACPI zone is only a motherboard estimate.
+    $ct = @($CpuTemps | Where-Object { $_ -gt 0 -and $_ -lt 150 })
+    $tempSamples = @($Temps | Where-Object { $_ -gt 0 -and $_ -lt 150 })
+    $cpuMax = $null
+    $acpiMax = $null
+
+    if ($ct.Count) {
+        $cpuMax = ($ct | Measure-Object -Maximum).Maximum
+    }
+
+    if ($tempSamples.Count) {
+        $acpiMax = ($tempSamples | Measure-Object -Maximum).Maximum
+    }
+
+    # y-cruncher's BKT and BBP tests are the heaviest load a CPU will ever see, and a modern CPU is meant to run at its
+    # temperature limit (95 C and up) under them, lowering its clocks to stay there. That worst case is reported, but it is not a failure.
+    $atTempLimit = if ($null -ne $cpuMax) {
+        $cpuMax -ge $CpuTempWarnC
+    }
+    else {
+        ($null -ne $acpiMax) -and ($acpiMax -ge $TempWarnC)
+    }
+
     $perfSamples = @($Perf | Where-Object { $_ -gt 0 })
-    
+
     if ($perfSamples.Count -ge 12) {
 
         $early = Get-Median @($perfSamples | Select-Object -Skip 3 -First 9)
@@ -104,7 +128,10 @@ function Test-StressResult {
 
         $txt = 'CPU clocks: {0:N0}% of base early, {1:N0}% at the end' -f $early, $late
 
-        if ($drop -gt $ClockDropFail) {
+        if ($drop -gt $ClockDropFail -and $atTempLimit) {
+            [void]$lines.Add("WARNING $txt (dropped $([math]::Round($drop * 100))%) while the CPU was at its temperature limit. Normal under y-cruncher's BKT and BBP, the worst-case load; check the cooler only if games or everyday use run this hot")
+        }
+        elseif ($drop -gt $ClockDropFail) {
             $fail = $true
             [void]$lines.Add("FAIL $txt (dropped $([math]::Round($drop * 100))%). This is probably thermal throttling, so check the cooler mount, paste and fans")
         }
@@ -117,29 +144,23 @@ function Test-StressResult {
         [void]$lines.Add('CPU clocks: not enough samples to judge throttling') 
     }
 
-    # Real CPU temperature (LibreHardwareMonitor) when available; the ACPI zone is only a motherboard estimate.
-    $ct = @($CpuTemps | Where-Object { $_ -gt 0 -and $_ -lt 150 })
-    $tempSamples = @($Temps | Where-Object { $_ -gt 0 -and $_ -lt 150 })
+    if ($null -ne $cpuMax) {
 
-    if ($ct.Count) {
+        $tl = 'Highest CPU temperature: {0:N0} C' -f $cpuMax
 
-        $max = ($ct | Measure-Object -Maximum).Maximum
-        $tl = 'Highest CPU temperature: {0:N0} C' -f $max
-
-        if ($max -ge $CpuTempWarnC) {
-            $tl += ' - WARNING: at the CPU limit. Check the cooler mount, paste and fan curve'
+        if ($atTempLimit) {
+            $tl += ' - WARNING: at the CPU limit. Expected under y-cruncher''s BKT and BBP (the worst case); if games or everyday use also reach it, check the cooler mount, paste and fan curve'
         }
 
         [void]$lines.Add($tl)
 
     }
 
-    elseif ($tempSamples.Count) {
+    elseif ($null -ne $acpiMax) {
 
-        $max = ($tempSamples | Measure-Object -Maximum).Maximum
-        $tl = 'Highest motherboard (ACPI) temperature: {0:N0} C' -f $max
+        $tl = 'Highest motherboard (ACPI) temperature: {0:N0} C' -f $acpiMax
 
-        if ($max -ge $TempWarnC) {
+        if ($atTempLimit) {
             $tl += ' - WARNING: high. Confirm the CPU temperature in HWMonitor'
         }
 

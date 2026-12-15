@@ -202,6 +202,16 @@ $throttle = @(1..30 | ForEach-Object { 120 }) + @(1..30 | ForEach-Object { 85 })
 $result = Test-StressResult -Perf $throttle -Temps @() -LogText $okLog -WheaCount 0
 Check 'stress: clock drop fails as throttling' (-not $result.passed -and ($result.lines -match 'throttling'))
 
+# BKT and BBP drive a CPU to its 95 C+ limit, where it lowers its clocks: the worst case, warned about but not failed.
+$result = Test-StressResult -Perf $throttle -Temps @() -LogText $okLog -WheaCount 0 -CpuTemps @(70, 88, 97)
+Check 'stress: clock drop at the CPU temperature limit warns but passes' ($result.passed -and ($result.lines -match '^WARNING CPU clocks') -and -not ($result.lines -match '^FAIL'))
+
+$result = Test-StressResult -Perf $throttle -Temps @() -LogText $okLog -WheaCount 0 -CpuTemps @(70, 80)
+Check 'stress: clock drop below the temperature limit still fails' (-not $result.passed -and ($result.lines -match 'throttling'))
+
+$result = Test-StressResult -Perf $throttle -Temps @() -LogText "Running BKT:  Failed  (Error: Coefficient is too large)" -WheaCount 0 -CpuTemps @(97)
+Check 'stress: an error at the temperature limit still fails' (-not $result.passed)
+
 $result = Test-StressResult -Perf $steady -Temps @() -LogText '' -WheaCount 0
 Check 'stress: no output fails' (-not $result.passed)
 
