@@ -128,8 +128,11 @@ function Get-RgbDetails {
     $hits = New-Object System.Collections.ArrayList
 
     foreach ($rule in @($Rules.usb)) {
-        if ($UsbIds | Where-Object { $_ -match "VID_$($rule.vid)" }) {
-            [void]$hits.Add(@{ app = $rule.app; why = $rule.why })
+        # The matched device's ID goes in the reason, so a wrong suggestion can be traced to the device that caused it.
+        $matchedId = @($UsbIds | Where-Object { $_ -match "VID_$($rule.vid)" }) | Select-Object -First 1
+
+        if ($matchedId) {
+            [void]$hits.Add(@{ app = $rule.app; why = "$($rule.why) ($((([string]$matchedId) -split '\\')[1]))" })
         }
     }
 

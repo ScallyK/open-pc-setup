@@ -200,7 +200,9 @@ function Restart-Explorer {
 function Step-Collect {
 
     if (-not $usb) {
-        throw 'The setup drive was not found. Setup reads its apps and drivers from the USB drive, and no drive with a PCSetup folder is plugged in. Plug the setup drive in (try another USB port if it is already plugged in), then sign out of Windows and back in.'
+        # Without the drive, setup cannot start, so it stops opening at sign-in (a PC that left the shop mid-setup would show this at every sign-in).
+        Unregister-ScheduledTask -TaskName 'PCSetup' -Confirm:$false -ErrorAction SilentlyContinue
+        throw 'The setup drive was not found. Setup reads its apps and drivers from the USB drive, and no drive with a PCSetup folder is plugged in. Setup will not open at sign-in again. To set this PC up, plug the setup drive in (try another USB port if it is already plugged in) and run PC Setup.cmd on it.'
     }
 
     $hw = Get-HardwareReport
@@ -211,6 +213,10 @@ function Step-Collect {
     $rules = Read-Config 'rgb-detect.json'
     $rgb = Get-RgbSuggestions $hw.usbIds $vendorKey $hw.ramParts $rules
     $why = Get-RgbReasons $hw.usbIds $vendorKey $hw.ramParts $rules
+
+    foreach ($rgbApp in $why.Keys) {
+        Write-Log "RGB suggested: $rgbApp ($($why[$rgbApp]))"
+    }
     $platform = Get-PlatformWarnings $hw
 
     $wifiFile = Join-Path $usb 'PCSetup\config\wifi.json'

@@ -101,6 +101,7 @@ $why = Get-RgbReasons @('USB\VID_1B1C&PID_1B8B\1') 'ASUS' @('CMH32GX5M2E6000C36'
 
 Check 'RGB: Corsair USB and RAM both explain iCUE' ($why['icue'] -match 'USB' -and $why['icue'] -match 'RAM')
 Check 'RGB: ASUS board suggests Armoury Crate' ($why['armoury'] -eq 'ASUS motherboard')
+Check 'RGB: a USB reason names the device that matched' ($why['icue'] -match '\(VID_1B1C&PID_1B8B\)')
 Check 'RGB: non-RGB Corsair RAM not suggested' (-not (Get-RgbSuggestions @() '' @('CMK32GX5M2B6000C36') $rules))
 Check 'RGB: G.Skill RAM suggests Trident Z' ((Get-RgbSuggestions @() '' @('F5-6000J3038F16G') $rules) -contains 'gskill')
 
@@ -201,6 +202,16 @@ $throttle = @(1..30 | ForEach-Object { 120 }) + @(1..30 | ForEach-Object { 85 })
 $result = Test-StressResult -Perf $throttle -Temps @() -LogText $okLog -WheaCount 0
 Check 'stress: clock drop fails as throttling' (-not $result.passed -and ($result.lines -match 'throttling'))
 
+# BKT and BBP drive a CPU to its 95 C+ limit, where it lowers its clocks: the worst case, warned about but not failed.
+$result = Test-StressResult -Perf $throttle -Temps @() -LogText $okLog -WheaCount 0 -CpuTemps @(70, 88, 97)
+Check 'stress: clock drop at the CPU temperature limit warns but passes' ($result.passed -and ($result.lines -match '^WARNING CPU clocks') -and -not ($result.lines -match '^FAIL'))
+
+$result = Test-StressResult -Perf $throttle -Temps @() -LogText $okLog -WheaCount 0 -CpuTemps @(70, 80)
+Check 'stress: clock drop below the temperature limit still fails' (-not $result.passed -and ($result.lines -match 'throttling'))
+
+$result = Test-StressResult -Perf $throttle -Temps @() -LogText "Running BKT:  Failed  (Error: Coefficient is too large)" -WheaCount 0 -CpuTemps @(97)
+Check 'stress: an error at the temperature limit still fails' (-not $result.passed)
+
 $result = Test-StressResult -Perf $steady -Temps @() -LogText '' -WheaCount 0
 Check 'stress: no output fails' (-not $result.passed)
 
@@ -225,6 +236,17 @@ Check 'sheet: maker names tidied for customers' ((ConvertTo-FriendlyName 'ASUSTe
 $bench = [pscustomobject]@{ cinebench = [pscustomobject]@{ score = 2346 }; disk = [pscustomobject]@{ read = 7120; write = 6480 }; gpu = [pscustomobject]@{ ran = $true; passed = $true; minutes = 5; gpuMaxC = 71 } }
 $html = Get-HandoffHtml -Summary $sum -Stress ([pscustomobject]@{ ran = $true; passed = $true; minutes = 10; cpuMaxC = 82 }) -Bench $bench -Mark $null -Serials @() -Oem ([pscustomobject]@{}) -LogoDataUri 'data:,' -QrScript ''
 Check 'sheet: shows GPU test, temps, Cinebench and SSD speed' ($html -match 'Graphics card stress test' -and $html -match 'CPU 82&deg;C, GPU 71&deg;C' -and $html -match '>2346<' -and $html -match '7,120 / 6,480 MB/s')
+
+# 3DMark result files are zips; Arielle.xml inside keeps each value as <result><name>..</name><value>..</value></result>.
+$markFolder = Join-Path ([IO.Path]::GetTempPath()) ('3dmark-tests-' + [guid]::NewGuid().ToString('N'))
+$markZipSource = Join-Path $markFolder 'src'
+[void](New-Item -ItemType Directory -Path $markZipSource -Force)
+Set-Content -LiteralPath (Join-Path $markZipSource 'Arielle.xml') -Value "<benchmark><results><result><name>DandiaTestPass</name><value>1</value></result><result><name>DandiaFpsStability</name><description/><value>98.7</value></result><result><name>SteelNomadPerformanceGraphicsScore</name>`n  <value>8123.4</value></result></results></benchmark>"
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::CreateFromDirectory($markZipSource, (Join-Path $markFolder 'SteelNomad.3dmark-result'))
+$markRead = Get-3DMarkResult -Folder $markFolder
+Check '3dmark: name/value results give score and stability' ($markRead.score -eq '8123' -and $markRead.stability -eq '98.7%' -and $markRead.scoreName -eq 'SteelNomadPerformanceGraphicsScore')
+Remove-Item -LiteralPath $markFolder -Recurse -Force
 
 . "$pc/lib/Bench.ps1"
 $ds = "Total IO`nthread |       bytes     |     I/Os     |    MiB/s   |  I/O per s |  file`n-----`n     0 |      5368709120 |         5120 |     511.95 |     511.95 | C:\x.dat (2GiB)`n-----`ntotal:       21474836480 |        20480 |    2047.80 |    2047.80`n`nRead IO`ntotal:       21474836480 |        20480 |    2047.80 |    2047.80"

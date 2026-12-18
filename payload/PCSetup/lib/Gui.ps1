@@ -768,6 +768,12 @@ function Show-SetupForm {
 
 							<TextBlock Style="{StaticResource Hint}" Text="Untick anything you don't want. Chrome, Steam, .NET, Visual C++ and DirectX are always installed." Margin="0,0,0,6"/>
 							<WrapPanel x:Name="Soft"/>
+
+              <TextBlock Style="{StaticResource Lbl}" Text="Tools and benchmarks" Margin="0,10,0,2"/>
+							<WrapPanel x:Name="Tools"/>
+
+              <TextBlock Style="{StaticResource Lbl}" Text="Game launchers" Margin="0,10,0,2"/>
+							<WrapPanel x:Name="Games"/>
 							
               <TextBlock Style="{StaticResource Lbl}" Text="Optional, off by default" Margin="0,10,0,2"/>
 							<WrapPanel x:Name="SoftOpt"/>
@@ -850,7 +856,7 @@ function Show-SetupForm {
   $window = New-Window $xaml
   $form = @{}
 
-  foreach ($controlName in 'Logo', 'Unattended', 'Customer', 'PcName', 'OrderNo', 'Notes', 'TimeZone', 'ProductKey', 'Detected', 'Board', 'BoardInfo', 'Gpu', 'Samsung', 'OpPct', 'OpLbl', 'Ryzen', 'Xtu', 'Stress', 'StressMin', 'StressLbl', 'Checks', 'Disks', 'Soft', 'SoftOpt', 'Rgb', 'NetworkStatus', 'OpenWifi', 'CheckNetwork', 'Remember', 'ForgetWifi', 'Go', 'ShopSettings', 'ShopNote') {
+  foreach ($controlName in 'Logo', 'Unattended', 'Customer', 'PcName', 'OrderNo', 'Notes', 'TimeZone', 'ProductKey', 'Detected', 'Board', 'BoardInfo', 'Gpu', 'Samsung', 'OpPct', 'OpLbl', 'Ryzen', 'Xtu', 'Stress', 'StressMin', 'StressLbl', 'Checks', 'Disks', 'Soft', 'Tools', 'Games', 'SoftOpt', 'Rgb', 'NetworkStatus', 'OpenWifi', 'CheckNetwork', 'Remember', 'ForgetWifi', 'Go', 'ShopSettings', 'ShopNote') {
     $form[$controlName] = $window.FindName($controlName)
   }
 
@@ -1103,6 +1109,10 @@ function Show-SetupForm {
 
   # Apps marked "always" in apps.json (Chrome, Steam, .NET, Visual C++, DirectX) are installed without asking. The Shop settings window can change which ones, or hide an app.
   $optional = @($Apps | Where-Object { $_.group -in 'core', 'gaming', 'utility' -and -not $_.always -and -not $_.hidden })
+  $gameBoxes = Add-CheckBoxes $form.Games @($optional | Where-Object { $_.group -eq 'gaming' } | ForEach-Object { @{ id = $_.id; name = $_.name; checked = ($_.default -ne $false) } })
+  # shortcut: Tools is the ticked-by-default utility apps, so a utility the shop sets to "ticked" (VLC, say) shows here too; give apps.json a "tools" group if that matters.
+  $toolBoxes = Add-CheckBoxes $form.Tools @($optional | Where-Object { $_.group -eq 'utility' -and $_.default -ne $false } | ForEach-Object { @{ id = $_.id; name = $_.name; checked = $true } })
+  $optional = @($optional | Where-Object { $_.group -ne 'gaming' -and -not ($_.group -eq 'utility' -and $_.default -ne $false) })
   $softBoxes = Add-CheckBoxes $form.Soft @($optional | Where-Object { $_.default -ne $false } | ForEach-Object { @{ id = $_.id; name = $_.name; checked = $true } })
   $optBoxes = Add-CheckBoxes $form.SoftOpt @($optional | Where-Object { $_.default -eq $false } | ForEach-Object { @{ id = $_.id; name = $_.name; checked = $false } })
 
@@ -1233,7 +1243,7 @@ function Show-SetupForm {
       $result.stress = [bool]$form.Stress.IsChecked
       $result.stressMinutes = @(10, 20, 30)[[math]::Max(0, $form.StressMin.SelectedIndex)]
       $result.disks = @($diskBoxes.Keys | Where-Object { $diskBoxes[$_].IsChecked } | ForEach-Object { [int]$_ })
-      $result.skipApps = @($softBoxes.Keys | Where-Object { -not $softBoxes[$_].IsChecked }) + @($optBoxes.Keys | Where-Object { -not $optBoxes[$_].IsChecked })
+      $result.skipApps = @($softBoxes.Keys | Where-Object { -not $softBoxes[$_].IsChecked }) + @($optBoxes.Keys | Where-Object { -not $optBoxes[$_].IsChecked }) + @($gameBoxes.Keys | Where-Object { -not $gameBoxes[$_].IsChecked }) + @($toolBoxes.Keys | Where-Object { -not $toolBoxes[$_].IsChecked })
 
       # Apps the shop hid are skipped too, so every step that checks for an app (such as the Malwarebytes checklist item) treats them as not installed.
       $result.skipApps += @($Apps | Where-Object { $_.hidden } | ForEach-Object { $_.id })
