@@ -39,6 +39,8 @@ The tests run on any system. Windows commands such as `Get-Disk`, `robocopy` and
 3. Update `CHANGELOG.md` under "Unreleased".
 4. Sign off every commit (`git commit -s`). This certifies the [Developer Certificate of Origin](https://developercertificate.org/): that you wrote the change or have the right to submit it under the project's licence.
 
+`master` is protected, so every change arrives through a pull request. It can be merged once both test jobs pass, every review comment is resolved and the maintainer approves. A new push clears earlier approvals. Tests on a pull request from a fork start after the maintainer allows them. For anything large, open an issue first so you don't spend time on a change that won't be merged.
+
 By contributing, you agree that your contributions are licensed under the Apache License 2.0.
 
 ## Code of conduct
