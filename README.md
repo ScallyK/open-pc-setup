@@ -1,7 +1,5 @@
 <div align="center">
 
-<a href="https://openpcsetup.com"><img src="https://openpcsetup.com/assets/hero-icon.png" alt="Open PC Setup" width="180"></a>
-
 # Open PC Setup
 
 **Automated Windows 11 setup for PC builders.**
