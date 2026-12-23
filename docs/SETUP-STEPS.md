@@ -162,7 +162,7 @@ y-cruncher is off unless you opt in, because its license is for non-commercial u
 
 ### 16. Waiting for your manual steps
 
-**What it does:** This is the same step as step 11, with the same "Your turn" checklist. Each run stops for it once: here with **Run unattended** on, or at step 11 with it off.
+**What it does:** This is step 11 again, with the same "Your turn" checklist. You only get it once per run: here if **Run unattended** is on, at step 11 if it's off.
 
 **Why:** Waiting until everything else has run means you only have to come back once.
 
