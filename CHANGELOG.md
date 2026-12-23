@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+
+- A PC whose setup was restarted but not completed no longer shows "The setup drive was not found" at every sign-in once it leaves the shop. When the drive is missing, setup now stops opening at sign-in; run `PC Setup.cmd` on the drive to continue.
+
 ## [1.0.0] - 2026-12-11
 
 First public release.

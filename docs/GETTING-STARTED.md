@@ -122,7 +122,7 @@ Open the drive in File Explorer. The two launchers in its root both ask for admi
 
 ## Troubleshooting
 
-- **Setup window doesn't appear:** check the drive is still plugged in, then sign out and back in. The log is `C:\ProgramData\PCSetup\logs\setup.log`.
+- **Setup window doesn't appear:** check the drive is still plugged in, then run `PC Setup.cmd` on it (setup stops opening at sign-in once it has found no drive). The log is `C:\ProgramData\PCSetup\logs\setup.log`.
 
 - **Stuck during Windows setup** (before the first sign-in): press **Shift+F10** for a Command Prompt and run `powershell -c "Get-Content C:\ProgramData\PCSetup\logs\setup.log -Tail 25"`. The last line names the step. Errors from that stage are logged as well.
 
